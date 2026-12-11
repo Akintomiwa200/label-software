@@ -1,0 +1,30 @@
+﻿appId: com.tagprint.app
+productName: TagPrint
+directories:
+  buildResources: resources
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.*'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{tsconfig.json,tsconfig.node.json}'
+asarUnpack:
+  - resources/**
+  - node_modules/better-sqlite3/**
+win:
+  executableName: TagPrint
+  target:
+    - nsis
+nsis:
+  artifactName: --setup.
+  shortcutName: 
+  uninstallDisplayName: 
+  createDesktopShortcut: always
+mac:
+  target:
+    - dmg
+  entitlementsInherit: build/entitlements.mac.plist
+  artifactName: --.
+linux:
+  target:
+    - AppImage
