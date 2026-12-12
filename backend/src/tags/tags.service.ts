@@ -1,7 +1,7 @@
 ﻿import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import type { DeviceTag } from './tag.entity.js';
-import { UpsertTagDto } from './tag.dto.js';
+import type { UpsertTagDto } from './tag.dto.js';
 
 // In-memory store for the MVP scaffold. Replace with a real DB (Postgres/SQLite/Prisma) for production.
 @Injectable()
@@ -44,7 +44,11 @@ export class TagsService {
   remove(id: string): { ok: boolean } {
     const existing = this.tags.get(id);
     if (existing) {
-      this.tags.set(id, { ...existing, deleted: true, updatedAt: new Date().toISOString() });
+      this.tags.set(id, {
+        ...existing,
+        deleted: true,
+        updatedAt: new Date().toISOString(),
+      });
     }
     return { ok: true };
   }
@@ -57,13 +61,18 @@ export class TagsService {
     for (const change of changes || []) {
       if (!change?.id) continue;
       const existing = this.tags.get(change.id);
-      if (!existing || (change.updatedAt && change.updatedAt >= existing.updatedAt)) {
+      if (
+        !existing ||
+        (change.updatedAt && change.updatedAt >= existing.updatedAt)
+      ) {
         applied.push(this.upsert(change));
       }
     }
 
     const sinceTs = since || '1970-01-01T00:00:00.000Z';
-    const serverChanges = Array.from(this.tags.values()).filter((t) => t.updatedAt > sinceTs);
+    const serverChanges = Array.from(this.tags.values()).filter(
+      (t) => t.updatedAt > sinceTs,
+    );
     return {
       serverTime: new Date().toISOString(),
       applied: applied.length,

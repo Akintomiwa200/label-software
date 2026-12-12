@@ -6,16 +6,24 @@ import { TagsModule } from './tags/tags.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
+const observeAppKey = process.env.OBSERVE_APP_KEY;
+const observeAppSecret = process.env.OBSERVE_APP_SECRET;
+
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more - out of the box. Sign up at https://observe.nestjs.com,
-    // then run `npx @nestjs/observe link` to write your key pair into .env.
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
-      serviceId: 'backend',
-    }),
+    // Distributed tracing, correlated logs, metrics and error telemetry.
+    // Link the app with `npx @nestjs/observe link`, which writes the key pair
+    // to .env. Without real credentials the module stays disabled so local
+    // development and tests never send telemetry.
+    ...(observeAppKey && observeAppSecret
+      ? [
+          ObserveModule.forRoot({
+            appKey: observeAppKey,
+            appSecret: observeAppSecret,
+            serviceId: 'backend',
+          }),
+        ]
+      : []),
     TagsModule,
   ],
   controllers: [AppController],

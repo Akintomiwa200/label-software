@@ -1,0 +1,54 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(desktop)'
+    groups:
+      electron:
+        patterns:
+          - electron
+          - electron-*
+          - '@electron-toolkit/*'
+      react:
+        patterns:
+          - react
+          - react-dom
+          - react-router-dom
+    ignore:
+      # Electron majors need a manual compatibility pass.
+      - dependency-name: electron
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: npm
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(backend)'
+    groups:
+      nest:
+        patterns:
+          - '@nestjs/*'
+      tooling:
+        patterns:
+          - vitest
+          - vite
+          - '@vitest/*'
+          - oxlint
+          - oxlint-tsgolint
+          - prettier
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: 'chore(ci)'

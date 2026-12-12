@@ -2,10 +2,12 @@
 logs
 *.log
 npm-debug.log*
+pnpm-debug.log*
 
 node_modules
 dist
 out
+release
 *.local
 
 # Editor
@@ -21,4 +23,5 @@ out
 
 # Env
 .env
-.env.local
+.env.*
+!.env.example

@@ -1,4 +1,12 @@
-﻿import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+﻿import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { TagsService } from './tags.service.js';
 import type { UpsertTagDto } from './tag.dto.js';
 
@@ -8,7 +16,11 @@ export class TagsController {
 
   @Get('health')
   health() {
-    return { ok: true, service: 'tagprint-backend', time: new Date().toISOString() };
+    return {
+      ok: true,
+      service: 'tagprint-backend',
+      time: new Date().toISOString(),
+    };
   }
 
   @Get('tags')

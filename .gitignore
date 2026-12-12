@@ -4,7 +4,8 @@ node_modules/
 # Build outputs
 dist/
 out/
-build/
+backend/build/
+desktop/release/
 
 # Logs
 logs
@@ -29,6 +30,9 @@ Thumbs.db
 *.db-wal
 *.db-shm
 
+# Test coverage
+coverage/
+
 # Temp
 *.tmp
 *.tsbuildinfo
@@ -36,4 +40,3 @@ Thumbs.db
 # Tool/agent scaffold folders
 .agents/
 .claude/
-

@@ -1,5 +1,5 @@
-﻿export class UpsertTagDto {
-  id!: string;
+﻿export interface UpsertTagDto {
+  id: string;
   companyName?: string;
   companyLogo?: string | null;
   deviceName?: string;
@@ -14,7 +14,7 @@
   deleted?: boolean;
 }
 
-export class SyncTagsDto {
+export interface SyncTagsDto {
   since?: string;
   changes?: UpsertTagDto[];
 }
