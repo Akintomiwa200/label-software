@@ -16,8 +16,9 @@ env:
   NODE_VERSION: '24'
   PNPM_VERSION: '12.29.0'
   CI: true
-  # Build unsigned artifacts unless signing secrets are configured.
-  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+  # Unsigned by default. Set this repo variable to true once signing secrets
+  # (CSC_LINK / CSC_KEY_PASSWORD / Apple credentials) are configured.
+  CSC_IDENTITY_AUTO_DISCOVERY: ${{ vars.CSC_IDENTITY_AUTO_DISCOVERY || 'false' }}
 
 jobs:
   build:

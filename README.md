@@ -379,10 +379,10 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-If the tag and package version differ, the release fails fast. Secrets for
-code signing must be configured in the repository settings before shipping
-signed builds. Dependabot opens grouped weekly updates for desktop, backend
-and GitHub Actions.
+If the tag and package version differ, the release fails fast. Builds are
+unsigned until repository secrets for code signing are configured and the
+`CSC_IDENTITY_AUTO_DISCOVERY` repository variable is set to `true`. Dependabot
+opens grouped weekly updates for desktop, backend and GitHub Actions.
 
 ## Troubleshooting
 

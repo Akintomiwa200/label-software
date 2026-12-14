@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rewrote and expanded the project README.
 - Pinned backend TypeScript to 6.x for Nest CLI compatibility.
 - Increased Vitest hook timeouts to reduce cold-start flakiness.
-- Electron Builder produces properly named artifacts in `desktop/release/`.
+- Electron Builder produces properly named artifacts in `desktop/release/`, with
+  a branded application icon and macOS entitlements.
 
 ### Fixed
 

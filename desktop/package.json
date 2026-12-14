@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Offline-first desktop app for printing company device tags",
+  "author": "TagPrint contributors",
   "main": "./out/main/index.js",
   "packageManager": "pnpm@12.29.0",
   "engines": {
