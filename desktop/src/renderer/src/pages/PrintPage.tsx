@@ -18,7 +18,7 @@ export default function PrintPage() {
     const [t, tpl] = await Promise.all([window.api.listTags(), window.api.listTemplates()])
     setTags(t)
     setTemplates(tpl)
-    if (!templateId) setTemplateId(tpl.find(x => x.id === 'default-medium')?.id || tpl[0]?.id || '')
+    if (!templateId) setTemplateId(tpl.find(x => x.id === 'default-40x12')?.id || tpl[0]?.id || '')
     try {
       const p = await window.api.listPrinters()
       setPrinters(p)

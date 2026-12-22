@@ -19,13 +19,13 @@ export default function TagsPage() {
     const [t, tpl] = await Promise.all([window.api.listTags(), window.api.listTemplates()])
     setTags(t)
     setTemplates(tpl)
-    if (!form.templateId && tpl[0]) setForm((f: any) => ({ ...f, templateId: tpl.find(x => x.id === 'default-medium')?.id || tpl[0].id }))
+    if (!form.templateId && tpl[0]) setForm((f: any) => ({ ...f, templateId: tpl.find(x => x.id === 'default-40x12')?.id || tpl[0].id }))
   }
 
   useEffect(() => { load() }, [])
 
   const template = useMemo(
-    () => templates.find((t) => t.id === form.templateId) || templates.find((t) => t.id === 'default-medium') || templates[0],
+    () => templates.find((t) => t.id === form.templateId) || templates.find((t) => t.id === 'default-40x12') || templates[0],
     [templates, form.templateId]
   )
 
@@ -50,13 +50,13 @@ export default function TagsPage() {
       assetId: t.assetId || '',
       customFields: { ...(t.customFields || {}) },
       qrValue: t.qrValue || '',
-      templateId: t.templateId || 'default-medium'
+      templateId: t.templateId || 'default-40x12'
     })
   }
 
   function reset() {
     setSelectedId(null)
-    setForm({ ...empty(), templateId: template?.id || 'default-medium' })
+    setForm({ ...empty(), templateId: template?.id || 'default-40x12' })
   }
 
   async function save() {

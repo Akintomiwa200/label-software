@@ -38,8 +38,8 @@ export function renderTagHtml(tag: TagData, tpl: TemplateRecord, qrDataUrl?: str
   const small = fs * 0.82
   const tiny = fs * 0.75
   const isCompact = tpl.layout === 'compact' || tpl.heightMm <= 28
-  const pad = isCompact ? 2 : 3
-  const qrSizeMm = Math.max(10, Math.min(tpl.heightMm - pad * 2, tpl.widthMm * 0.32))
+  const pad = tpl.heightMm <= 15 ? 1 : isCompact ? 2 : 3
+  const qrSizeMm = Math.max(1, Math.min(tpl.heightMm - pad * 2, tpl.widthMm * 0.32))
 
   const logoHtml = tpl.showLogo && tag.companyLogo
     ? `<img src="${escapeHtml(tag.companyLogo)}" style="height:${fs * 1.8}pt;max-width:18mm;object-fit:contain;display:block;margin-bottom:1mm;" />`
@@ -94,6 +94,6 @@ export function defaultTag(): TagData & { templateId: string } {
     assetId: '',
     customFields: {},
     qrValue: '',
-    templateId: 'default-medium'
+    templateId: 'default-40x12'
   }
 }

@@ -87,6 +87,11 @@ export function initDb(): void {
     CREATE INDEX IF NOT EXISTS idx_tags_dirty ON tags(dirty);
   `)
   seedTemplates()
+  // Add the narrow label to existing installations without changing saved templates.
+  const now = new Date().toISOString()
+  db.prepare(`INSERT OR IGNORE INTO templates
+    (id,name,widthMm,heightMm,fontSize,showLogo,showQr,showCompanyName,showDeviceName,showModel,showSerial,showAssetId,fields,layout,createdAt,updatedAt)
+    VALUES ('default-40x12','40 x 12 mm',40,12,6,0,0,1,1,0,0,1,'[]','compact',?,?)`).run(now, now)
 }
 
 function seedTemplates(): void {
@@ -176,7 +181,7 @@ export function upsertTag(input: Partial<TagRecord> & { id?: string }): TagRecor
     assetId: input.assetId ?? existing?.assetId ?? '',
     customFields: input.customFields ?? existing?.customFields ?? {},
     qrValue: input.qrValue ?? existing?.qrValue ?? '',
-    templateId: input.templateId ?? existing?.templateId ?? 'default-medium',
+    templateId: input.templateId ?? existing?.templateId ?? 'default-40x12',
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
     syncedAt: existing?.syncedAt ?? null,
